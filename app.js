@@ -36,6 +36,18 @@
       '<iframe src="'+src+'" title="'+(label||'Видео проекта')+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>'+
       '</div></div>';
   }
+  function stopMedia(container){
+    if(!container)return;
+    var videos=container.querySelectorAll('video');
+    Array.prototype.forEach.call(videos,function(v){
+      try{v.pause();v.currentTime=0}catch(e){}
+    });
+    var iframes=container.querySelectorAll('iframe');
+    Array.prototype.forEach.call(iframes,function(f){
+      try{f.src='about:blank'}catch(e){}
+    });
+    container.innerHTML='';
+  }
 
   /* В photos и media задавайте порядок медиа проекта. */
   var PROJECTS=[
@@ -116,8 +128,8 @@
        {type:'photo',src:'images/royals-6.jpg',label:'Фото проекта 1'},
        {type:'photo',src:'images/royals-5.jpg',label:'Фото проекта 2'},
        {type:'photo',src:'images/royals-4.jpg',label:'Фото проекта 3'},
-       {type:'photo',src:'images/royals-3.jpg',label:'Фото проекта 4'},
        {type:'embed',src:'https://kinescope.io/embed/81ezdSvGCdWYVsGqo9bCPv',label:'Видео проекта'},
+       {type:'photo',src:'images/royals-3.jpg',label:'Фото проекта 4'},
        {type:'photo',src:'images/royals-2.jpg',label:'Фото проекта 5'},
        {type:'photo',src:'images/royals-7.jpg',label:'Фото проекта 6'}
      ]},
@@ -254,8 +266,7 @@
   var showreelIndex=0;
   function renderShowreel(){
     var shot=$('#showreelShot'),dots=$('#showreelDots'),item=SHOWREEL_VIDEOS[showreelIndex];
-    var currentVideo=$('video',shot);
-    if(currentVideo)currentVideo.pause();
+    stopMedia(shot);
 
     if(isKinescope(item.src)){
       shot.innerHTML=buildKinescopeHtml(item.src,item.label);
@@ -266,7 +277,7 @@
       player.setAttribute('aria-label',item.label);
       var source=document.createElement('source');
       source.src=item.src;source.type='video/mp4';player.appendChild(source);
-      shot.innerHTML='';shot.appendChild(player);
+      shot.appendChild(player);
     }
 
     var prev=document.createElement('button');
@@ -314,6 +325,7 @@
     $('#mTag').textContent=p.tag;$('#mTitle').textContent=p.title;$('#mDesc').textContent=p.desc;
     $('#mDid').innerHTML=p.did.map(function(d){return '<li>'+d+'</li>'}).join('');
     var shot=$('#mShot'),dots=$('#mDots');
+    stopMedia(shot);
     shot.style.setProperty('--c1',p.c1);shot.style.setProperty('--c2',p.c2);
     dots.innerHTML='';
     var photos=p.photos||[];
@@ -369,7 +381,12 @@
     modal.hidden=false;document.body.style.overflow='hidden';
     $('#panel').scrollTop=0;$('#mClose').focus();
   }
-  function closeModal(){modal.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function closeModal(){
+    stopMedia($('#mShot'));
+    modal.hidden=true;
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
   function step(d){var v=visible(),k=v.indexOf(cur);cur=v[(k+d+v.length)%v.length];pic=0;renderModal();$('#panel').scrollTop=0}
   $('#mClose').addEventListener('click',closeModal);
   $('#mPrev').addEventListener('click',function(){step(-1)});
