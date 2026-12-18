@@ -141,8 +141,8 @@
        {type:'photo',src:'images/royals-6.jpg',label:'Фото проекта 1'},
        {type:'photo',src:'images/royals-5.jpg',label:'Фото проекта 2'},
        {type:'photo',src:'images/royals-4.jpg',label:'Фото проекта 3'},
-       {type:'photo',src:'images/royals-3.jpg',label:'Фото проекта 4'},
        {type:'embed',src:'https://kinescope.io/embed/81ezdSvGCdWYVsGqo9bCPv',label:'Видео проекта'},
+       {type:'photo',src:'images/royals-3.jpg',label:'Фото проекта 4'},
        {type:'photo',src:'images/royals-2.jpg',label:'Фото проекта 5'},
        {type:'photo',src:'images/royals-7.jpg',label:'Фото проекта 6'}
      ]},
