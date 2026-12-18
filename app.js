@@ -48,6 +48,19 @@
     });
     container.innerHTML='';
   }
+  function preloadAround(media,index){
+    if(!media||media.length<2)return;
+    var targets=[index+1,index-1];
+    targets.forEach(function(i){
+      var idx=(i+media.length)%media.length;
+      var item=media[idx];
+      if(item&&item.type==='photo'&&item.src){
+        var im=new Image();
+        im.decoding='async';
+        im.src=item.src;
+      }
+    });
+  }
 
   /* В photos и media задавайте порядок медиа проекта. */
   var PROJECTS=[
@@ -128,8 +141,8 @@
        {type:'photo',src:'images/royals-6.jpg',label:'Фото проекта 1'},
        {type:'photo',src:'images/royals-5.jpg',label:'Фото проекта 2'},
        {type:'photo',src:'images/royals-4.jpg',label:'Фото проекта 3'},
-       {type:'embed',src:'https://kinescope.io/embed/81ezdSvGCdWYVsGqo9bCPv',label:'Видео проекта'},
        {type:'photo',src:'images/royals-3.jpg',label:'Фото проекта 4'},
+       {type:'embed',src:'https://kinescope.io/embed/81ezdSvGCdWYVsGqo9bCPv',label:'Видео проекта'},
        {type:'photo',src:'images/royals-2.jpg',label:'Фото проекта 5'},
        {type:'photo',src:'images/royals-7.jpg',label:'Фото проекта 6'}
      ]},
@@ -253,7 +266,7 @@
       var b=document.createElement('button');b.type='button';b.className='pcard glow';
       b.style.setProperty('--c1',p.c1);b.style.setProperty('--c2',p.c2);
       if(p.coverPosition)b.style.setProperty('--cover-position',p.coverPosition);
-      var coverPhoto=p.photos&&p.photos.length?'<img class="cover-photo" src="'+p.photos[0]+'" alt="" loading="lazy">':'';
+      var coverPhoto=p.photos&&p.photos.length?'<img class="cover-photo" src="'+p.photos[0]+'" alt="" loading="lazy" decoding="async">':'';
       b.innerHTML='<div class="cover">'+coverPhoto+'<span class="view">Смотреть проект →</span></div>'+
         '<div class="pbody"><span class="ptag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.blurb+'</p></div>';
       b.addEventListener('click',function(){openModal(i)});
@@ -349,7 +362,7 @@
         var type=/\.mov(?:$|[?#])/i.test(item.src)?'video/quicktime':'video/mp4';
         shot.innerHTML='<video controls playsinline preload="metadata"><source src="'+item.src+'" type="'+type+'">Видео не поддерживается браузером.</video>';
       }else{
-        shot.innerHTML='<img'+(item.fit==='contain'?' class="fit-contain"':'')+' alt="'+item.label+'" src="'+item.src+'">';
+        shot.innerHTML='<img'+(item.fit==='contain'?' class="fit-contain"':'')+' alt="'+item.label+'" src="'+item.src+'" decoding="async" fetchpriority="high">';
       }
       if(media.length>1){
         var prev=document.createElement('button');
@@ -372,6 +385,7 @@
         b.setAttribute('aria-current',k===pic?'true':'false');
         b.addEventListener('click',function(){pic=k;renderModal()});dots.appendChild(b);
       });
+      preloadAround(media,pic);
     }else{
       shot.innerHTML='<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Фото проекта скоро появятся здесь</span></div>';
     }
