@@ -3,7 +3,7 @@
   var CONFIG={
     name:'Алексей Ласыгин',
     telegram:'aleksey_officialchat',
-    phone:'+7 926 843-93-097',
+    phone:'+7 926 843-93-97',
     email:'aleksei.official@yandex.ru',
     portrait:'images/myself.jpg'
   };
